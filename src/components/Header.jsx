@@ -52,6 +52,8 @@ const handleDownload = () => {
     downloadLink.current.click(); // Trigger the anchor tag
 };
 
+const [isHovered, setIsHovered] = useState(false);
+
   return (
     <div className="main-header">
         <div className="main-header-1">
@@ -63,6 +65,51 @@ const handleDownload = () => {
                 <p onClick={scrollToService}>Service</p>
                 <p onClick={scrollToEducation}>Portfolio</p>
                 <p onClick={scrollToExperience}>Experience</p>
+                <a
+  href="https://portfolio-lingesh1.netlify.app/studies"
+  target="_blank"
+  rel="noopener noreferrer"
+  onMouseEnter={() => setIsHovered(true)}
+  onMouseLeave={() => setIsHovered(false)}
+  style={{
+    position: 'relative',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '6px',
+    padding: '8px 16px',
+    borderRadius: '999px',
+    textDecoration: 'none',
+    fontWeight: 500,
+    overflow: 'hidden',
+    color: isHovered ? '#ffffff' : 'inherit',
+    border: isHovered
+      ? '1px solid transparent'
+      : '1px solid rgba(128, 128, 128, 0.25)',
+    boxShadow: isHovered
+      ? '0 4px 16px rgba(155, 114, 203, 0.42), 0 0 10px rgba(66, 133, 244, 0.3)'
+      : 'none',
+    transform: isHovered ? 'translateY(-1px)' : 'translateY(0)',
+    transition:
+      'color 0.3s ease, box-shadow 0.35s ease, transform 0.25s ease, border-color 0.3s ease',
+  }}
+>
+  {/* Smooth Gemini gradient overlay on hover */}
+  <span
+    aria-hidden="true"
+    style={{
+      position: 'absolute',
+      inset: 0,
+      background:
+        'linear-gradient(135deg, #4285f4 0%, #9b72cb 50%, #d96570 100%)',
+      opacity: isHovered ? 1 : 0,
+      transition: 'opacity 0.35s ease',
+      pointerEvents: 'none',
+      zIndex: 0,
+    }}
+  />
+
+  <span style={{ position: 'relative', zIndex: 1 }}>✦</span>
+</a>
                 <h4 className='hamburger-menu' onClick={hamburgerOpen}>
                     <span></span>
                     <span></span>
